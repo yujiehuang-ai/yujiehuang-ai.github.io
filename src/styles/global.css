@@ -52,11 +52,12 @@ body{font-size:16px}
 .recognition-strip strong{font-size:14px;font-weight:600}
 
 .section-intro{font-size:15px;line-height:1.75;color:#4d554e;margin-top:14px}
-.paper-grid{gap:40px}
+.paper-grid{gap:48px 40px}
 .paper-image-link{border-radius:8px;border:1px solid rgba(37,43,38,.1);box-shadow:0 4px 18px rgba(37,43,38,.04);transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s ease,border-color .35s ease}
 .paper-image-link:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(29,58,46,.12);border-color:rgba(47,90,71,.32)}
 .paper-card.is-featured .paper-image-link{border-color:rgba(47,90,71,.28);box-shadow:0 8px 26px rgba(29,58,46,.09)}
 .paper-art-flow{background:radial-gradient(circle at 76% 24%,rgba(61,126,94,.22),transparent 54%),radial-gradient(circle at 18% 82%,rgba(214,174,84,.15),transparent 48%),linear-gradient(145deg,#dce8df 0%,#ebf1ea 54%,#dfeae3 100%);color:#35634d}
+.paper-art-pointer{background:radial-gradient(circle at 26% 32%,rgba(185,109,50,.18),transparent 50%),radial-gradient(circle at 80% 72%,rgba(68,97,138,.2),transparent 54%),linear-gradient(145deg,#dfe5ee 0%,#edeff4 55%,#e1e6f0 100%);color:#3d5472}
 .paper-art-field{background:radial-gradient(circle at 58% 48%,rgba(176,140,66,.2),transparent 56%),linear-gradient(145deg,#ebe6d7 0%,#f3efe4 55%,#e5dfcd 100%);color:#7a6639}
 .paper-art text{font:8.5px var(--mono);font-weight:500;letter-spacing:.12em;opacity:.85}
 .paper-image-no{top:16px;left:16px;font:11px var(--mono);font-weight:500;color:var(--ink);background:rgba(246,245,240,.84);backdrop-filter:blur(6px);border:1px solid rgba(37,43,38,.09);padding:4px 10px;border-radius:999px}

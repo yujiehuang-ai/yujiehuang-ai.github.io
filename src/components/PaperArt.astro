@@ -3,9 +3,20 @@ interface Props { kind: string; }
 const { kind } = Astro.props;
 const flow = Array.from({ length: 15 }, (_, i) => `M-20 ${30+i*11} C70 ${-55+i*18},110 ${180-i*2},205 ${65+i*6} S330 ${50+i*12},430 ${110+i*9}`);
 const contours = Array.from({ length: 16 }, (_, i) => ({ rx: 18+i*9, ry: 10+i*5 }));
+const pointerCols = [72, 128, 184, 240, 296, 344];
+const pointerArcs = [
+  'M 128 164 C 154 118, 214 118, 240 84',
+  'M 184 164 C 206 126, 268 122, 296 84',
+  'M 240 164 C 258 134, 314 128, 344 84',
+  'M 128 84 C 186 42, 266 44, 344 84',
+  'M 72 164 C 154 202, 258 202, 344 164',
+];
+const variant = kind === 'her-pde' ? 'paper-art-field' : kind === 'right-fact-wrong-person' ? 'paper-art-pointer' : 'paper-art-flow';
 ---
-<div class:list={['paper-art', kind === 'her-pde' ? 'paper-art-field' : 'paper-art-flow']} aria-hidden="true">
+<div class:list={['paper-art', variant]} aria-hidden="true">
   {kind === 'her-pde'
     ? <svg viewBox="0 0 400 250" fill="none"><g transform="translate(200 125) rotate(-23)">{contours.map((r,i) => <ellipse cx={Math.sin(i*.8)*9} cy={Math.cos(i*.65)*10} rx={r.rx} ry={r.ry} stroke={i === 2 ? '#9e6b2b' : 'currentColor'} opacity={i === 2 ? .9 : .28+i*.036} stroke-width={i === 2 ? '1.8' : '1.05'} />)}</g><text x="20" y="230">HYPOTHESIZE → EVALUATE → REFINE</text></svg>
-    : <svg viewBox="0 0 400 250" fill="none">{flow.map((d,i) => <path d={d} stroke={i === 7 ? '#b6862c' : 'currentColor'} opacity={i === 7 ? .92 : .28+i*.044} stroke-width={i === 7 ? '2' : '1.15'} />)}<text x="20" y="230">A CONTINUOUS THOUGHT STATE</text></svg>}
+    : kind === 'right-fact-wrong-person'
+      ? <svg viewBox="0 0 400 250" fill="none"><line x1="36" y1="84" x2="366" y2="84" stroke="currentColor" opacity=".32" stroke-width="1.1" /><line x1="36" y1="164" x2="366" y2="164" stroke="currentColor" opacity=".32" stroke-width="1.1" stroke-dasharray="4 4" />{pointerCols.map((x,i) => <line x1={x} y1="66" x2={x} y2="182" stroke="currentColor" opacity={i === 2 ? '.36' : '.16'} stroke-width={i === 2 ? '1.2' : '.9'} />)}{pointerArcs.map((d,i) => <path d={d} stroke="currentColor" opacity={.26+i*.06} stroke-width="1.05" />)}<path d="M 344 164 C 296 164, 266 96, 184 84 C 142 78, 108 82, 72 84" stroke="#b96d32" opacity=".94" stroke-width="2.2" /><circle cx="72" cy="84" r="5" fill="#b96d32" opacity=".92" /><circle cx="184" cy="84" r="3.6" fill="currentColor" opacity=".78" /><circle cx="344" cy="164" r="4.5" stroke="#b96d32" stroke-width="1.8" fill="#edeff4" />{pointerCols.map((x) => <><circle cx={x} cy="84" r="2.2" fill="currentColor" opacity=".48" /><circle cx={x} cy="164" r="2.2" fill="currentColor" opacity=".48" /></>)}<text x="20" y="230">SHARED-SOURCE POINTER RETRIEVAL</text></svg>
+      : <svg viewBox="0 0 400 250" fill="none">{flow.map((d,i) => <path d={d} stroke={i === 7 ? '#b6862c' : 'currentColor'} opacity={i === 7 ? .92 : .28+i*.044} stroke-width={i === 7 ? '2' : '1.15'} />)}<text x="20" y="230">A CONTINUOUS THOUGHT STATE</text></svg>}
 </div>

@@ -37,7 +37,7 @@ for(const [prefix,lang] of [['','EN'],['zh/','ZH']]){
   assert(rss.includes('<rss')&&rss.includes(lang==='EN'?'[Example]':'[示例]'),'Feed language missing');
   assert(readFileSync(join(root,`files/Yujie-Huang-CV-${lang}.pdf`)).subarray(0,4).toString()==='%PDF','CV PDF missing');
 }
-const pairs=['','about/','research/','research/thinking-in-flow/','research/her-pde/','writing/','writing/a-research-notebook/'];
+const pairs=['','about/','research/','research/thinking-in-flow/','research/right-fact-wrong-person/','research/her-pde/','writing/','writing/a-research-notebook/'];
 for(const path of pairs){
   const en=readFileSync(join(root,path,'index.html'),'utf8');
   const zh=readFileSync(join(root,'zh',path,'index.html'),'utf8');
