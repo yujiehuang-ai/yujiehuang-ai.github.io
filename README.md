@@ -52,7 +52,7 @@ pnpm preview     # 预览构建版本
 
 ## GitHub Pages 发布
 
-目标仓库：`IKEJAY-code/IKEJAY-code.github.io`。目标网址：`https://ikejay-code.github.io/`。仓库的 Settings → Pages → Source 选择 **GitHub Actions**，推送到 main 后，`.github/workflows/deploy-pages.yml` 会检查、构建并发布网站。只有工作流成功且网址能打开，才表示上线完成。
+目标仓库：`yujiehuang-ai/yujiehuang-ai.github.io`。目标网址：`https://yujiehuang-ai.github.io/`。仓库的 Settings → Pages → Source 选择 **GitHub Actions**，推送到 main 后，`.github/workflows/deploy-pages.yml` 会检查、构建并发布网站。只有工作流成功且网址能打开，才表示上线完成。
 
 项目已针对用户主页根路径配置，因此不需要仓库名 base 前缀。默认 `site` 为 GitHub Pages 地址；如需其他域名，构建时设置 `SITE_URL`，站点地图、canonical、语言链接与可编辑简历的站内地址会一起更新。
 

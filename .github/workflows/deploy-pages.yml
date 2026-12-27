@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SITE_URL: https://ikejay-code.github.io
+      SITE_URL: https://yujiehuang-ai.github.io
     steps:
       - name: Check out website source
         uses: actions/checkout@v7

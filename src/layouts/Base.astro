@@ -13,7 +13,7 @@ const barePath = path.startsWith('/zh/') ? path.slice(3) : path;
 const otherPath = switchTo || alternatePath(path);
 const nav = ['/', '/research/', '/writing/', '/about/'].map((href,i)=>({href:localPath(lang,href),label:t.nav[i]}));
 const current = (href: string) => href === localPath(lang) ? path === href : path.startsWith(href);
-const fullTitle = title ? `${title} — Yujie Huang` : text(lang, 'Yujie Huang — Research, with curiosity.', '黄裕杰 — 研究，始于好奇。');
+const fullTitle = title ? `${title} — Yujie Huang` : text(lang, 'Yujie Huang — AI Researcher | LLMs & Agents', '黄裕杰 · Yujie Huang — 大语言模型与智能体研究');
 const canonical = new URL(path, Astro.site);
 const siteUrl = new URL('/', Astro.site).toString();
 const structuredData = {
@@ -53,7 +53,9 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)" />
+    <script is:inline>try{const t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.dataset.theme='dark';}}catch{}</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -75,15 +77,26 @@ const structuredData = {
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
     <header class="site-header wrap">
-      <a class="wordmark" href={localPath(lang)} aria-label={t.home}><span class="brand-symbol" aria-hidden="true">y<span>.</span></span><span>{text(lang,'YUJIE HUANG','黄裕杰')}<span class="wordmark-sub">{text(lang,'A PERSONAL RESEARCH SPACE','一个持续生长的研究空间')}</span></span></a>
-      <nav class="desktop-nav" aria-label={t.mainNav}>{nav.map(({ href, label }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
-      <div class="header-actions"><LanguageSwitch lang={lang} href={otherPath} /><a class="header-contact" href={`mailto:${profile.email}`}>{t.contact}<Icon name="external" size={16} /></a><details class="mobile-nav"><summary aria-label={t.openNav}><Icon name="menu" /></summary><nav aria-label={t.mobileNav}>{nav.map(({ href, label }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}<a href={`mailto:${profile.email}`}>{t.contact} ↗</a></nav></details></div>
+      <a class="brand" href={localPath(lang)} aria-label={t.home}>{text(lang,'Yujie Huang','黄裕杰')}</a>
+      <div class="header-right">
+        <nav class="desktop-nav" aria-label={t.mainNav}>{nav.map(({ href, label }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
+        <div class="header-tools">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label={t.toggleTheme} hidden><span class="icon-sun"><Icon name="sun" size={16} /></span><span class="icon-moon"><Icon name="moon" size={16} /></span></button>
+          <LanguageSwitch lang={lang} href={otherPath} />
+          <details class="mobile-nav"><summary aria-label={t.openNav}><Icon name="menu" size={18} /></summary><nav aria-label={t.mobileNav}>{nav.map(({ href, label }) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}<a href={`mailto:${profile.email}`}>{text(lang,'Email','邮箱')} ↗</a></nav></details>
+        </div>
+      </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wrap">
-      <div><a class="footer-name" href={localPath(lang)}>{text(lang,'Yujie Huang','黄裕杰')}<span class="accent">.</span></a><p>{t.tagline}</p></div>
-      <div class="footer-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={14} /></a><a href={`mailto:${profile.email}`}>{text(lang,'Email','邮箱')}<Icon name="external" size={14} /></a><a href={localPath(lang,'/rss.xml')}>RSS <Icon name="external" size={14} /></a></div>
-      <div class="footer-meta"><span>© {new Date().getUTCFullYear()} Yujie Huang</span><span>NOCTURNE · IN DAYLIGHT</span><a href="#main">{t.backTop} ↑</a></div>
+      <span class="footer-copy">© {new Date().getUTCFullYear()} Yujie Huang</span>
+      <div class="footer-links">
+        <a href={`mailto:${profile.email}`}>{text(lang,'Email','邮箱')}</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={localPath(lang,'/cv/')}>CV</a>
+        <a href={localPath(lang,'/rss.xml')}>RSS</a>
+        <a href="#main" aria-label={t.backTop}>↑</a>
+      </div>
     </footer>
     <script>import '../scripts/site';</script>
   </body>

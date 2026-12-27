@@ -8,7 +8,7 @@ export const ui = {
   en: {
     nav: ['Home', 'Research', 'Writing', 'About'], skip: 'Skip to content', home: 'Yujie Huang home', mainNav: 'Main navigation', mobileNav: 'Mobile navigation', openNav: 'Open navigation', contact: 'Let’s talk',
     tagline: 'Stay curious. Let ideas grow.', backTop: 'Back to top',
-    research: 'Research', writing: 'Writing', about: 'About / CV', allResearch: 'All research', allWriting: 'All writing', moreAbout: 'More about me',
+    research: 'Research', writing: 'Writing', about: 'About / CV', allResearch: 'All research', allWriting: 'All writing', moreAbout: 'More about me', details: 'Details', toggleTheme: 'Toggle color theme',
     example: 'Example post', read: 'Read', minute: 'MIN READ', notes: 'NOTES',
     subscribe: 'Subscribe via RSS', search: 'Search titles, summaries, and tags', placeholder: 'Search titles, summaries, tags…', filter: 'Filter by topic', allNotes: 'All notes',
     noResults: 'No notes found.', noResultsHelp: 'Try another keyword, or clear the filters.', clear: 'Clear filters',
@@ -25,7 +25,7 @@ export const ui = {
   zh: {
     nav: ['首页', '研究', '写作', '关于'], skip: '跳转到正文', home: '黄裕杰首页', mainNav: '主导航', mobileNav: '移动端导航', openNav: '打开导航', contact: '联系我',
     tagline: '保持好奇，让想法生长。', backTop: '回到顶部',
-    research: '研究', writing: '写作', about: '关于 / 简历', allResearch: '全部研究', allWriting: '全部文章', moreAbout: '了解更多',
+    research: '研究', writing: '写作', about: '关于 / 简历', allResearch: '全部研究', allWriting: '全部文章', moreAbout: '了解更多', details: '详情', toggleTheme: '切换明暗主题',
     example: '示例文章', read: '阅读', minute: '分钟阅读', notes: '篇笔记',
     subscribe: '订阅 RSS', search: '搜索文章标题、摘要和标签', placeholder: '搜索标题、摘要、标签…', filter: '按标签筛选', allNotes: '全部笔记',
     noResults: '还没有匹配的笔记。', noResultsHelp: '试试其他关键词，或清除筛选。', clear: '清除筛选',

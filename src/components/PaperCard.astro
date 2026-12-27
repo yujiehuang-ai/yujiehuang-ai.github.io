@@ -1,17 +1,31 @@
 ---
 import type { Paper } from '../data/research';
 import Icon from './Icon.astro';
-import PaperArt from './PaperArt.astro';
-import { localPath, type Lang } from '../lib/i18n';
+import { ui, localPath, type Lang } from '../lib/i18n';
 interface Props { paper: Paper; index: number; lang?: Lang; }
-const { paper, index, lang = 'en' } = Astro.props;
+const { paper, lang = 'en' } = Astro.props;
+const t = ui[lang];
 const href = localPath(lang, `/research/${paper.slug}/`);
 ---
-<article class:list={['paper-card', paper.recognition && 'is-featured']} data-reveal>
-  <a class="paper-image-link" href={href} tabindex="-1" aria-hidden="true"><PaperArt kind={paper.slug} /><span class="paper-image-no">0{index+1} / {paper.year}</span><span class="paper-image-arrow"><Icon name="external" size={16} /></span></a>
-  <div class="paper-meta"><span class="paper-venue">{paper.venue}</span>{paper.recognition && <span class="badge"><span class="badge-star">✦</span> {paper.recognition}</span>}</div>
-  <h3><a href={href}>{paper.shortTitle}<Icon name="external" size={22} /></a></h3>
-  <p class="paper-summary">{paper.summary}</p>
-  <p class="paper-authors">{paper.authors.slice(0,3).map((author,i) => <>{i > 0 && ', '}{i === 0 ? <strong>{author}</strong> : author}</>)}{paper.authors.length > 3 && ', et al.'}</p>
-  <div class="tags">{paper.topics.map(t => <span>{t}</span>)}</div>
+<article class:list={['pub-card', paper.recognition && 'is-featured']}>
+  <div class="pub-meta">
+    <span class="pub-venue">{paper.venue}</span>
+    <span class="pub-year mono">{paper.year}</span>
+    {paper.recognition && <span class="badge"><span class="badge-star" aria-hidden="true">✦</span>{paper.recognition}</span>}
+  </div>
+  <h3><a href={href}>{paper.title}</a></h3>
+  <p class="pub-authors">{paper.authors.map((author, i) => <>{i > 0 && ', '}{author === 'Yujie Huang' ? <strong>{author}</strong> : author}</>)}</p>
+  <p class="pub-summary">{paper.summary}</p>
+  <div class="pub-footer">
+    <div class="pub-actions">
+      <a class="pill-btn primary" href={href}>{t.details}</a>
+      {paper.links.map(link => (
+        <a class="pill-btn" href={link.href} download={link.download || undefined} target={link.download ? undefined : '_blank'} rel={link.download ? undefined : 'noopener noreferrer'}>
+          {link.label}
+          <Icon name={link.download ? 'download' : 'external'} size={12} />
+        </a>
+      ))}
+    </div>
+    <div class="pub-tags">{paper.topics.map(topic => <span>{topic}</span>)}</div>
+  </div>
 </article>

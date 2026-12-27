@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-const origin = process.env.SITE_URL || 'https://ikejay-code.github.io';
+const origin = process.env.SITE_URL || 'https://yujiehuang-ai.github.io';
 for (const [lang,path] of [['EN','dist/cv/index.html'],['ZH','dist/zh/cv/index.html']]) {
   let html=readFileSync(path,'utf8');
   html=html.replace(/<link\b[^>]*rel="stylesheet"[^>]*>/g, tag=>{

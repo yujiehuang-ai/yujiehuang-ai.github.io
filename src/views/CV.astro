@@ -9,10 +9,12 @@ const { lang } = Astro.props;
 const papers = getPapers(lang), otherLang = lang === 'en' ? 'zh' : 'en';
 const bullets = lang === 'en' ? [
   ['First author. Models continuous thought states with dissipative dynamics, using a lightweight Neural ODE controller and selective gates to stabilize long-horizon autoregressive reasoning.', 'Analyzes well-posedness, dissipativity, and incremental stability; studies reasoning robustness using the Llama and Qwen model families.'],
+  ['First author. Evaluates four open-weights language models across three lineages on a drifting two-step decision task with CoT enabled or disabled, separating planning from simpler heuristics via dynamic hidden Markov modelling.', 'Shows CoT breaks action repetition mainly by amplifying recent-outcome learning (planning <10% of influence, flipping <5% of conflict trials); controlled probes across 175 transformer layers reveal history-independent planning signals that do not track behavioural control across architectures.'],
   ['First author. Traces cross-entity editing spillover across ten open-weight models (4B–32B) to a sparse Shared-Source Pointer Retrieval circuit comprising fewer than 0.9% of attention heads.', 'Stage 1 Pointer Blocking rescues 96.4% of spillovers; Stage 2 3D Query Steering repairs up to 100%, transferring zero-shot across six editing paradigms.'],
   ['First author. Couples expression-tree search by a scientific agent with HEI numerical evaluation to jointly discover open-form PDE structures and unknown spatial coefficient fields.', 'Updated manuscript: 70/105 exact structure recoveries and 94.3% Pass@3 across seven two-dimensional PDE families. Technical-repeat validation on real microbial trajectories reduces continuous-prediction error by 15.7% versus a refitted linear reference.'],
 ] : [
   ['第一作者。论文以耗散动力系统描述连续思维状态，通过轻量 Neural ODE 控制器与选择性门控干预，提高长程自回归推理的稳定性。', '包含适定性、耗散性与增量稳定性分析，并在 Llama、Qwen 模型系列上研究推理鲁棒性。'],
+  ['第一作者。在漂移两步决策任务上评估三个谱系共四个开源权重语言模型（开启/关闭 CoT），以动态隐马尔可夫模型分离规划与简单启发式策略。', '表明 CoT 主要通过放大近期结果学习打破动作重复（规划影响不足十分之一，冲突试次翻转不足 5%）；跨 175 层受控探针显示隐藏层规划信号并不对应跨架构的行为控制。'],
   ['第一作者。在 10 个开源模型（4B–32B）上将跨人物编辑溢出追踪至不足 0.9% 注意力头组成的两阶段共享源指针检索电路。', '阶段一指针阻断可挽回 96.4% 的溢出，阶段二 3D 查询引导最高修复 100%，且冻结电路可零样本迁移至六类编辑范式。'],
   ['第一作者。将科学智能体的表达式树搜索与 HEI 数值评估耦合，联合发现开放形式 PDE 结构和未知空间系数场。', '更新稿：七类二维 PDE，70/105 次精确结构恢复，Pass@3 为 94.3%；真实微生物轨迹技术重复验证中，相对重新拟合的线性参考模型降低 15.7% 连续预测误差。'],
 ];
